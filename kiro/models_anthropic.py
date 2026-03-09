@@ -285,6 +285,31 @@ class AnthropicMessagesRequest(BaseModel):
     model_config = {"extra": "allow"}
 
 
+class AnthropicCountTokensRequest(BaseModel):
+    """
+    Request to Anthropic Count Tokens API (/v1/messages/count_tokens).
+
+    Same as AnthropicMessagesRequest but max_tokens is optional,
+    since Claude Code does not send it for token counting requests.
+    """
+
+    model: str
+    messages: List[AnthropicMessage] = Field(min_length=1)
+    max_tokens: int = 4096
+
+    system: Optional[SystemPrompt] = None
+    stream: bool = False
+    tools: Optional[List[AnthropicTool]] = None
+    tool_choice: Optional[Union[ToolChoice, Dict[str, Any]]] = None
+    temperature: Optional[float] = Field(default=None, ge=0, le=1)
+    top_p: Optional[float] = Field(default=None, ge=0, le=1)
+    top_k: Optional[int] = Field(default=None, ge=0)
+    stop_sequences: Optional[List[str]] = None
+    metadata: Optional[Dict[str, Any]] = None
+
+    model_config = {"extra": "allow"}
+
+
 # ==================================================================================================
 # Response Models
 # ==================================================================================================
